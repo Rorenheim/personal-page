@@ -1,0 +1,226 @@
+/* Homepage: the hero and the tiles. Shared parts are in base.css and menu.css. */
+
+/* ---------- stage and hero */
+
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.stage-still { position: absolute; left: 0; top: 0; width: 100%; height: 100vh; mix-blend-mode: screen; }
+
+.hero {
+  position: relative;
+  z-index: 3;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  width: min(var(--work), calc(100% - 80px));
+  margin: 0 auto;
+  padding-bottom: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.hero h1 {
+  margin: 0 0 -0.1em -0.05em;
+  font-size: clamp(120px, 17.5vw, 290px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 11.5em;
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.seed { display: none; }
+
+html.is-intro .seed {
+  display: block;
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  z-index: 4;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  border-radius: 50%;
+  background: #fff;
+  animation: seed-in 0.6s var(--pop) backwards, seed-beat 0.75s 0.5s ease-in-out infinite;
+}
+
+html.is-intro.is-open .seed { animation: seed-out 0.3s ease-out forwards; }
+
+html.is-intro .hero h1,
+html.is-intro .lede,
+html.is-intro .bar { opacity: 0; }
+
+html.is-intro.is-open .hero h1 { animation: rise 0.9s 0.4s var(--out) both; }
+html.is-intro.is-open .lede { animation: rise 0.9s 0.55s var(--out) both; }
+html.is-intro.is-open .bar { animation: drop 0.8s 0.75s var(--out) both; }
+
+@keyframes seed-in { from { transform: scale(0); } }
+@keyframes seed-beat { 50% { transform: scale(1.35); } }
+@keyframes seed-out { to { transform: scale(2.6); opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes drop { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
+
+/* ---------- tiles */
+
+.work {
+  position: relative;
+  z-index: 1;
+  width: min(var(--work), calc(100% - 80px));
+  margin: 0 auto;
+  display: grid;
+  gap: var(--gap);
+  padding-top: clamp(56px, 9vh, 104px);
+}
+
+.row { display: grid; gap: var(--gap); }
+
+.row.short-a, .row.short-c { grid-template-columns: 430fr 660fr; aspect-ratio: 1120 / 368; }
+.row.short-d { grid-template-columns: 660fr 430fr; aspect-ratio: 1120 / 368; }
+.row.feature { grid-template-columns: 660fr 430fr; aspect-ratio: 1120 / 766; }
+
+.col { display: grid; grid-template-rows: 1fr 1fr; gap: var(--gap); min-height: 0; }
+
+.card {
+  position: relative;
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--tile);
+  transition: border-color 0.4s;
+}
+
+.card h2, .play {
+  font: 600 28px/1.05 Inter, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.card h2 { position: absolute; left: 28px; right: 24px; bottom: 25px; z-index: 2; margin: 0; }
+
+.glyph { position: absolute; inset: 0; pointer-events: none; }
+
+.glyph canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* Motto: the one white tile. */
+.card-motto { border-color: transparent; background: #fff; color: #08080a; }
+
+.motto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0;
+  padding: 0 34px;
+  font-family: Doto, monospace;
+  font-size: clamp(32px, 3.7vw, 54px);
+  font-weight: 800;
+  font-variation-settings: "ROND" 100;
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+}
+
+.motto-dot { color: var(--accent); }
+
+/* Links */
+.link-row { position: absolute; inset: 0 14px 56px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
+
+.link-row a { display: grid; justify-items: center; gap: 12px; padding: 14px 0; border-radius: 20px; font-size: 15px; font-weight: 500; color: var(--soft); transition: color 0.25s; }
+
+.link-row .glyph { position: relative; width: 88px; height: 88px; }
+
+/* Play */
+.card-game { user-select: none; }
+
+.play {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 28px 25px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.play:focus-visible, .card:focus-visible { outline-offset: -8px; }
+
+.card-game > canvas { position: absolute; inset: 0; z-index: 1; display: none; width: 100%; height: 100%; }
+
+.card-game.is-on { touch-action: none; }
+.card-game.is-on > canvas { display: block; }
+.card-game.is-on .glyph, .card-game.is-on .play { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:not(.card-motto):hover { border-color: rgba(255, 255, 255, 0.28); }
+  .link-row a:hover { color: #fff; }
+}
+
+@media (max-width: 900px) {
+  .hero, .work { width: calc(100% - 32px); }
+  .hero { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 18px; padding-bottom: 28px; }
+  .hero h1 { font-size: clamp(110px, 36vw, 230px); }
+  .lede { max-width: none; }
+  .row.short-a, .row.short-c, .row.short-d, .row.feature { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .col { grid-template-rows: none; }
+  .card { aspect-ratio: 4 / 3.15; }
+  .row.feature > .card { aspect-ratio: 4 / 4.7; }
+  .card h2, .play { font-size: 26px; }
+  .card h2 { left: 22px; bottom: 21px; }
+  .play { padding: 0 22px 21px; }
+  .motto { font-size: clamp(38px, 11.5vw, 64px); padding: 0 24px; }
+  .link-row .glyph { width: 74px; height: 74px; }
+}
+
+/* ---------- scroll: the greeting leaves as the dots pour, later rows rise into place */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Open air for the portrait to pour through before the tiles catch it. */
+  .work { padding-top: 52vh; padding-top: 52svh; }
+  @supports (animation-timeline: view()) {
+    html:not(.is-intro) .hero h1,
+    html:not(.is-intro) .lede {
+      animation: hand-over linear both;
+      animation-timeline: scroll();
+      animation-range: 12vh 58vh;
+    }
+    .row:not(:first-child) > * {
+      animation: settle cubic-bezier(0.2, 0.7, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes hand-over { to { opacity: 0; transform: translateY(-40px); } }
+@keyframes settle { from { opacity: 0.2; transform: translateY(72px) scale(0.965); } to { opacity: 1; transform: none; } }
+
+/* A phone on its side: the greeting fits under the portrait's shoulders. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { min-height: 0; padding-bottom: 18px; gap: 8px; }
+  .hero h1 { font-size: 34vh; }
+}

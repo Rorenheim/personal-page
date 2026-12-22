@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="paper">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,24 +17,10 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#e7e7e7">
+  <meta name="theme-color" content="#e4e4e2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Inter:wght@500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var nav = performance.getEntriesByType("navigation")[0];
-      var type = nav && nav.type;
-      var same = false;
-      try { same = new URL(document.referrer).origin === location.origin; } catch (e) {}
-      if (type === "back_forward" || type === "prerender" || (type === "navigate" && same)) {
-        document.documentElement.classList.add("is-returning");
-        return;
-      }
-      document.documentElement.classList.add("is-loading");
-    })();
-  </script>
-  <link rel="modulepreload" href="js/drift.js">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Doto:ROND,wght@100,800&family=Inter:opsz,wght@14..32,500..600&display=swap" rel="stylesheet">
   <script type="speculationrules">
   {
     "prerender": [{
@@ -43,28 +29,24 @@
     }]
   }
   </script>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="page page-blog">
-  <div id="loader" data-hold="field" role="status" aria-label="Loading">
-    <span class="loader-rule"></span>
-  </div>
-  <div id="field" aria-hidden="true"></div>
+<body class="has-strip">
   <header class="bar"></header>
 
-  <main class="page-main">
-    <header class="page-head">
-      <h1 class="page-title">Blog</h1>
-      <p class="page-lede">Notes on product, pricing, and building things.</p>
-    </header>
-
-    <div class="blog-layout">
+  <main class="sheet split blog">
+    <div class="side">
+      <h1>Blog</h1>
+      <nav class="index" aria-label="Posts"><ol></ol></nav>
+    </div>
+    <div>
       <!--
         New post: copy this block to the top of the feed. Title, image and video are optional.
         Consecutive images share one row of thumbnails and open large on click.
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-11-04">4 Nov 2026</time><a href="LINKEDIN_POST_URL" rel="noreferrer">On LinkedIn</a></p>
           <h2>Optional title</h2>
           <div class="post-body">
@@ -75,8 +57,8 @@
           <figure class="post-media"><video src="assets/blog/VIDEO.mp4" poster="assets/blog/POSTER.jpg" controls playsinline preload="metadata"></video></figure>
         </article>
       -->
-      <div class="feed">
-        <article class="post">
+      <div class="feed-posts">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-09-02">2 Sep 2026</time><a href="https://www.linkedin.com/posts/kalaba_you-already-know-this-page-purple-glow-activity-7500912771564462081-BI5h" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>You already know this page: Purple glow. Gradient headline. Bounce on the button. Six identical cards that all say the same thing 🙂</p>
@@ -88,7 +70,7 @@
           <figure class="post-media"><video src="assets/blog/2026-09-02-ai-slop.mp4" poster="assets/blog/2026-09-02-ai-slop.jpg" controls playsinline preload="metadata" aria-label="A short video on the tells of AI-generated product design, titled AI Slop in Product Design."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-11-03">3 Nov 2026</time><a href="https://www.linkedin.com/posts/kalaba_dear-cursor-team-i-love-your-product-but-activity-7523461283506089986-75Lk" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>Dear Cursor team, I love your product, but please revamp your current upsell flow.</p>
@@ -124,7 +106,7 @@
           <figure class="post-media"><img src="assets/blog/2026-11-03-cursor.jpg" alt="Cursor plan screen comparing Premium, Super, and Ultra, with X features listed inside the Cursor plans."></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-10-29">29 Oct 2026</time><a href="https://www.linkedin.com/posts/kalaba_imagine-telling-an-app-show-me-this-differently-activity-7521534094321823744-a3Iw" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>Imagine telling an app &quot;show me this differently&quot; and watching it actually do it.</p>
@@ -140,7 +122,7 @@
           <figure class="post-media"><video src="assets/blog/2026-10-29-generative-ui.mp4" poster="assets/blog/2026-10-29-generative-ui.jpg" controls playsinline preload="metadata" aria-label="Prototype of a billing screen whose layout can be changed by asking."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-10-16">16 Oct 2026</time><a href="https://www.linkedin.com/posts/kalaba_communication-is-part-of-the-ux-in-product-activity-7516822796086272000-mWYj" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>Communication is part of the UX.</p>
@@ -158,7 +140,7 @@
           </div>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-10-13">13 Oct 2026</time><a href="https://www.linkedin.com/posts/kalaba_i-know-that-moment-when-you-vibecode-your-activity-7515828653394436098-fFK0" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>I know that moment when you vibecode your first prototype and suddenly feel like a superhero. You have a power. Everything ships. It’s easy to get encouraged. Frankly, I get it.</p>
@@ -168,7 +150,7 @@
           <figure class="post-media"><video src="assets/blog/2026-10-13-vibecode.mp4" poster="assets/blog/2026-10-13-vibecode.jpg" controls playsinline preload="metadata" aria-label="Video of checks to run before shipping a vibecoded prototype."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-10-08">8 Oct 2026</time><a href="https://www.linkedin.com/posts/kalaba_ive-used-gtd-for-years-its-the-only-system-activity-7513961921579106304-SUUd" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>I’ve used GTD for years. It’s the only system that actually survived Slack chaos for me.</p>
@@ -180,7 +162,7 @@
           <figure class="post-media"><video src="assets/blog/2026-10-08-gtd.mp4" poster="assets/blog/2026-10-08-gtd.jpg" controls playsinline preload="metadata" aria-label="A short update to the Getting Things Done flow, with a gate for handing work to an agent."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-10-02">2 Oct 2026</time><a href="https://www.linkedin.com/posts/kalaba_you-bought-a-session-replay-tool-cool-now-activity-7511685846429880320-PVV_" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>You bought a session replay tool. Cool! Now you have Netflix for Product Managers.</p>
@@ -211,7 +193,7 @@
           <figure class="post-media"><video src="assets/blog/2026-10-02-session-replay.mp4" poster="assets/blog/2026-10-02-session-replay.jpg" controls playsinline preload="metadata" aria-label="Session replay of a checkout, with cursors moving across the form and order summary."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-09-25">25 Sep 2026</time><a href="https://www.linkedin.com/posts/kalaba_if-ai-is-going-to-replace-me-one-day-it-activity-7509283192827183105-_eUY" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>If AI is going to replace me one day, it better do it with a f-ing style and on my terms</p>
@@ -228,7 +210,7 @@
           <figure class="post-media"><video src="assets/blog/2026-09-25-ai-clone.mp4" poster="assets/blog/2026-09-25-ai-clone.jpg" controls playsinline preload="metadata" aria-label="A video about a local assistant that behaves like you, opening on the line I don't like writing loong emails."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-09-22">22 Sep 2026</time><a href="https://www.linkedin.com/posts/kalaba_not-gonna-lie-i-am-lowkey-tired-of-the-jokes-activity-7508094894742183938-tMKA" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>Not gonna lie, I am lowkey tired of the jokes from engineers about PMs sending localhost:3000 of their vibecoded apps to peers. I see a new tweet about it almost every day.</p>
@@ -244,7 +226,7 @@
           <figure class="post-media"><video src="assets/blog/2026-09-22-localhost.mp4" poster="assets/blog/2026-09-22-localhost.jpg" controls playsinline preload="metadata" aria-label="A video about sharing a local app with Cloudflare Tunnel."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-09-16">16 Sep 2026</time><a href="https://www.linkedin.com/posts/kalaba_ive-promised-to-myself-this-year-to-have-activity-7506019172603043840-Mexq" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>I've promised to myself this year to have fewer subscriptions. I went through the list and Spotify was an easy cut. So I've started to buy the albums. Then I needed a player. I tried almost everything on Google Play. They're bloated with extras, or paid, or full of ads. I didn’t like any of them. And so I built mine. It’s called Casseo.</p>
@@ -257,7 +239,7 @@
           <figure class="post-media"><video src="assets/blog/2026-09-16-casseo.mp4" poster="assets/blog/2026-09-16-casseo.jpg" controls playsinline preload="metadata" aria-label="A video about cutting subscriptions and building Casseo, an offline music player."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-08-28">28 Aug 2026</time><a href="https://www.linkedin.com/posts/kalaba_a-single-doc-for-alignment-and-for-building-activity-7499094210206162944-2QI9" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>A single doc for alignment and for building sounds efficient. It usually isn't. You generate a long spec, share it, and nobody reads it because it reads like nobody wrote it. Or you keep it short, people actually read it, and then they show up with a hundred questions about how things are supposed to work.</p>
@@ -271,7 +253,7 @@
           <figure class="post-media"><video src="assets/blog/2026-08-28-two-docs.mp4" poster="assets/blog/2026-08-28-two-docs.jpg" controls playsinline preload="metadata" aria-label="A video titled A3 + Agent Doc, about splitting a spec into a page people read and a file agents use."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2026-02-10">10 Feb 2026</time><a href="https://www.linkedin.com/posts/kalaba_hot-take-%F0%9D%97%9F%F0%9D%97%9F%F0%9D%97%A0%F0%9D%98%80-%F0%9D%98%80%F0%9D%97%B5%F0%9D%97%BC%F0%9D%98%82%F0%9D%97%B9%F0%9D%97%B1-%F0%9D%97%AF%F0%9D%97%B2-%F0%9D%97%AE-%F0%9D%98%80%F0%9D%97%B2%F0%9D%97%B0%F0%9D%97%BC%F0%9D%97%BB%F0%9D%97%B1-%F0%9D%97%B9%F0%9D%97%B2%F0%9D%98%83%F0%9D%97%B2%F0%9D%97%B9-activity-7426947566149234688-qEwY" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>Hot take: LLMs should be a second-level interface, not the first one.</p>
@@ -294,7 +276,7 @@
           <figure class="post-media"><video src="assets/blog/2026-02-10-click-fix-create.mp4" poster="assets/blog/2026-02-10-click-fix-create.jpg" controls playsinline preload="metadata" aria-label="A video of a search app called findIt, showing where a click should stay and where AI should step in."></video></figure>
         </article>
 
-        <article class="post">
+        <article class="post card-paper">
           <p class="post-meta"><time datetime="2025-09-17">17 Sep 2025</time><a href="https://www.linkedin.com/posts/kalaba_hackathons-arent-about-free-pizza-or-pretending-activity-7374129354467012608--Z09" rel="noreferrer">On LinkedIn</a></p>
           <div class="post-body">
             <p>Hackathons aren’t about free pizza or pretending work is “fun”. They’re a reminder.</p>
@@ -318,19 +300,20 @@
   </main>
 
   <footer class="colophon">
-    <span class="ink year" id="year"><span class="ink-rim" aria-hidden="true">2026</span><span class="ink-face">2026</span></span>
-    <nav class="colophon-legal" aria-label="Legal">
-      <a class="ink" href="imprint.html"><span class="ink-rim" aria-hidden="true">Imprint</span><span class="ink-face">Imprint</span></a>
-      <a class="ink" href="privacy.html"><span class="ink-rim" aria-hidden="true">Privacy policy</span><span class="ink-face">Privacy policy</span></a>
+    <span id="year">2026</span>
+    <nav aria-label="Legal">
+      <a href="imprint.html">Imprint</a>
+      <a href="privacy.html">Privacy policy</a>
     </nav>
-    <time class="ink now" id="now" datetime=""><span class="ink-rim" aria-hidden="true"></span><span class="ink-face">––</span></time>
+    <time id="now" datetime="">––</time>
   </footer>
 
   <script src="js/loader.js"></script>
-  <script type="module" src="js/drift.js"></script>
   <script src="js/menu.js"></script>
-  <script src="js/widgets.js?v=7"></script>
-  <script src="js/cursor.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/index.js"></script>
   <script src="js/gallery.js"></script>
+  <script src="js/cursor.js"></script>
 </body>
 </html>

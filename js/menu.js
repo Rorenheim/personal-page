@@ -31,12 +31,50 @@
   back.className = "back-home";
   back.href = "index.html";
   back.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5 4 10l5 5"/></svg><span>Back</span>';
-  bar.append(back);
+  if (here !== "index.html") {
+    bar.append(back);
+    const warmHome = document.createElement("link");
+    warmHome.rel = "prefetch";
+    warmHome.href = "index.html";
+    document.head.append(warmHome);
+  }
 
-  const warmHome = document.createElement("link");
-  warmHome.rel = "prefetch";
-  warmHome.href = "index.html";
-  document.head.append(warmHome);
+  // Wide screens: every page is one click away, right in the bar.
+  const SHORT = { "projects.html": "Personal projects", "principles.html": "Principles", "books.html": "Books" };
+  const nav = document.createElement("nav");
+  nav.className = "nav";
+  nav.setAttribute("aria-label", "Pages");
+  nav.innerHTML = PAGES.slice(1).map(([href, label]) => `<a href="${href}"${current(href)}>${SHORT[href] || label}</a>`).join("") + '<span class="nav-dot" aria-hidden="true"></span>';
+  const more = document.createElement("nav");
+  more.className = "nav-more";
+  more.setAttribute("aria-label", "Contact");
+  more.innerHTML = [ELSEWHERE[0], ELSEWHERE[2]].map(([href, label]) => `<a href="${href}"${external(href)}>${label}</a>`).join("");
+  bar.append(nav, more);
+
+  const dot = nav.querySelector(".nav-dot");
+  const point = (link) => {
+    if (link) dot.style.setProperty("--x", `${link.offsetLeft + link.offsetWidth / 2}px`);
+    dot.classList.toggle("is-on", Boolean(link));
+  };
+  const rest = () => point(nav.querySelector("[aria-current]"));
+  nav.addEventListener("pointerover", (event) => { const link = event.target.closest("a"); if (link) point(link); });
+  nav.addEventListener("pointerleave", rest);
+  nav.addEventListener("focusin", (event) => point(event.target.closest("a")));
+  nav.addEventListener("focusout", rest);
+  rest();
+  if (document.fonts) document.fonts.ready.then(rest);
+
+  // The bar leaves on the way down and returns on the way up.
+  let before = window.scrollY;
+  function follow() {
+    const y = Math.max(0, window.scrollY);
+    bar.classList.toggle("is-solid", y > 24);
+    if (Math.abs(y - before) < 6 && y > 24) return;
+    bar.classList.toggle("is-away", y > before && y > 120);
+    before = y;
+  }
+  window.addEventListener("scroll", follow, { passive: true });
+  follow();
 
   const toggle = document.createElement("button");
   toggle.type = "button";
@@ -73,9 +111,6 @@
 
   function open() {
     window.clearTimeout(closing);
-    const box = toggle.getBoundingClientRect();
-    menu.style.setProperty("--ox", `${box.left + box.width / 2}px`);
-    menu.style.setProperty("--oy", `${box.top + box.height / 2}px`);
     menu.hidden = false;
     // Force a style flush so the reveal transition runs from its closed state.
     void menu.offsetWidth;
@@ -100,6 +135,11 @@
 
   toggle.addEventListener("click", () => (isOpen() ? close() : open()));
 
+  // Growing past the phone layout leaves nothing to close.
+  window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+    if (event.matches && isOpen()) close({ restoreFocus: false });
+  });
+
   let leaving = false;
   back.addEventListener("click", (event) => {
     event.preventDefault();
@@ -112,7 +152,7 @@
     const oy = `${((box.top + box.height / 2) / window.innerHeight) * 100}%`;
     const go = () => {
       try {
-        sessionStorage.setItem("home-return", "arrive");
+        sessionStorage.setItem("home-return", String(Date.now()));
         sessionStorage.setItem("home-return-ox", ox);
         sessionStorage.setItem("home-return-oy", oy);
       } catch {}
@@ -172,10 +212,19 @@
     }
   });
 
-  // Coming back through the history cache should never show a stale open menu.
-  window.addEventListener("pageshow", () => {
+  // Coming back through the history cache should never show a stale open menu or Back cover.
+  window.addEventListener("pageshow", (event) => {
     if (isOpen()) close({ restoreFocus: false });
+    if (event.persisted) resetLeave();
   });
+
+  function resetLeave() {
+    if (!leaving) return;
+    leaving = false;
+    document.querySelector(".leave-cover")?.remove();
+    root.classList.remove("is-leaving");
+    [...document.body.children].forEach((el) => { el.inert = false; });
+  }
 
   function restoreHome(event, href) {
     const nav = window.navigation;

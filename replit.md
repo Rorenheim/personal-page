@@ -39,19 +39,14 @@ Run the build after changing sources and publish again to update the CDN.
 Actual CDN headers and video range behavior must be checked against the published
 URL after the first publish; the Python preview does not implement those headers.
 
-## Animation rendering
+## Design and animation
 
-Use the original procedural SVG/canvas tile animations and live subpage glass
-background, not prebaked animation clips. The user requested this restoration
-using the uploaded original scripts. Keep the existing mobile scroll safeguards,
-compact footer, and Play rendering optimizations.
-Subpage glass should show its 2D canvas fallback until the first live WebGL
-frame is drawn, and must not wait on GPU-idle before that first frame. Keep the
-homepage shader on its existing startup path.
+The site was redesigned in December 2026; `design.md` is the reference. The old
+light pages, glass background and SVG tile animations are retired: do not bring
+them back. The homepage portrait is drawn by `js/stage.js`, the tile icons by
+`js/glyphs.js`, the Work receipt by `js/receipt.js`, and the project stage by
+`js/projects.js`.
 
-The homepage preloads the shared subpage shader module and warms subpage HTML,
-shared page assets, and the first project carousel images during idle time.
-Keep normal same-origin history navigation intact so browsers can restore the
-homepage from the back/forward cache. The subpage Home menu link traverses to an
-existing homepage history entry when possible, falling back to browser history
-when the subpage was opened directly from Home.
+The homepage warms subpage HTML and shared assets during idle time
+(`js/page-prefetch.js`). Keep normal same-origin history navigation intact so
+browsers can restore the homepage from the back/forward cache.

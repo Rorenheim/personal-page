@@ -1,0 +1,174 @@
+/* Work: the whole career on one receipt. Numbers are the prices, so a recruiter can read
+   down the right edge; the sentences are there for whoever wants them. */
+html:root {
+  --paper: #fefefc;
+  --print: #141414;
+  --pale: #5c5c5a;
+  --lip: 76px;
+  --roll: 680px;
+}
+
+
+/* Index on the left, receipt on the right. The index is the whole career at a glance. */
+.career {
+  width: min(var(--work), calc(100% - 80px));
+  margin: 0 auto;
+  padding: 116px 0 calc(var(--lip) + 48px);
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(0, var(--roll));
+  gap: 64px;
+  align-items: start;
+}
+
+.feed { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.14)) drop-shadow(0 24px 32px rgba(0, 0, 0, 0.17)); }
+
+.paper-only { display: none; }
+
+.save { display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border: 0; border-radius: 9px; background: #fff; color: #141414; font: inherit; letter-spacing: inherit; white-space: nowrap; cursor: pointer; transition: background-color 0.3s, color 0.3s; }
+@media (hover: hover) { .save:hover { background: var(--accent); color: #fff; } }
+
+/* ---------- paper */
+
+.receipt {
+  --tooth: 8px;
+  --side: clamp(20px, 4.6vw, 52px);
+  padding: 56px var(--side) 52px;
+  background: var(--paper);
+  color: var(--print);
+  -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x;
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) 51% repeat-x, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x;
+  animation: feed 1.4s steps(18) both;
+}
+
+@keyframes feed { from { transform: translateY(calc(100svh - 116px - var(--lip))); } }
+
+.receipt ::selection { background: var(--print); color: #fff; }
+.receipt :focus-visible { outline-color: var(--print); }
+.receipt h2, .receipt h3, .receipt h4, .receipt p, .receipt ul, .receipt dl, .receipt dd { margin: 0; padding: 0; }
+
+.receipt-top h2, .total { font-family: Doto, monospace; font-weight: 800; font-variation-settings: "ROND" 100; letter-spacing: -0.05em; line-height: 1; }
+.receipt-top h2 { font-size: clamp(42px, 5.4vw, 68px); }
+.receipt-top > p { max-width: 12em; font-size: clamp(27px, 2.7vw, 36px); font-weight: 600; line-height: 1.08; letter-spacing: -0.045em; }
+
+.receipt dl { margin-top: 26px; display: grid; gap: 7px; font: 500 15px/1.4 "DM Mono", monospace; letter-spacing: -0.03em; }
+.receipt dl div { display: flex; justify-content: space-between; gap: 24px; }
+.receipt dt { color: var(--pale); }
+.receipt dd { text-align: right; }
+
+.job {
+  margin-top: 36px;
+  padding-top: 36px;
+  background: repeating-linear-gradient(90deg, var(--print) 0 6px, transparent 6px 11px) top / 100% 1.5px no-repeat;
+  scroll-margin-top: 56px;
+}
+
+.job header { display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; align-items: baseline; }
+.job h3 { font-size: clamp(32px, 3.4vw, 42px); font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; }
+.job-role { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; }
+.job-when, .job-span { text-align: right; font: 500 17px/1.3 "DM Mono", monospace; letter-spacing: -0.04em; }
+.job-span { color: var(--pale); }
+
+.job ul { margin-top: 26px; display: grid; gap: 20px; list-style: none; }
+.job li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 5px 20px; }
+.job h4, .price { font: 500 17px/1.35 "DM Mono", monospace; letter-spacing: -0.045em; }
+.price { margin-left: auto; text-align: right; }
+.job li p { flex: 0 0 100%; max-width: 62ch; color: var(--pale); font-size: 15.5px; font-weight: 500; line-height: 1.5; letter-spacing: -0.008em; text-wrap: pretty; }
+
+.blackout { display: inline-block; width: 92px; height: 15px; background: var(--print); vertical-align: -2px; }
+
+.receipt-end { margin-top: 36px; padding-top: 32px; background: repeating-linear-gradient(90deg, var(--print) 0 6px, transparent 6px 11px) top / 100% 1.5px no-repeat; }
+.total { display: flex; justify-content: space-between; font-size: clamp(38px, 5vw, 62px); }
+.thanks { margin-top: 24px !important; font: 500 15px/1.5 "DM Mono", monospace; letter-spacing: -0.03em; }
+.thanks a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.bars { display: block; width: 100%; height: 84px; margin-top: 30px; }
+
+.receipt .motto { margin-top: 30px; font: 800 clamp(32px, 4.4vw, 50px)/1.04 Doto, monospace; font-variation-settings: "ROND" 100; letter-spacing: -0.05em; }
+.motto i { font-style: normal; color: var(--accent); }
+.receipt-end dl { margin: 0 0 24px; }
+
+/* ---------- printer */
+
+.printer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  height: var(--lip);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px max(40px, calc((100vw - var(--work)) / 2)) 0;
+  background: #161616;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* The slot sits under the paper, on the same edge. */
+.printer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: calc(max(40px, (100vw - var(--work)) / 2) - 12px);
+  width: calc(var(--roll) + 24px);
+  max-width: calc(100% - 4px);
+  height: 7px;
+  border-radius: 0 0 7px 7px;
+  background: #000;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.printer-now { display: flex; align-items: center; gap: 11px; margin: 0; font-family: "DM Mono", monospace; letter-spacing: -0.03em; white-space: nowrap; }
+.printer-now i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.printer.is-busy i { animation: blink 0.24s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.15; } }
+
+
+.colophon { padding: 0 0 calc(var(--lip) + 32px); }
+
+/* Without room beside the paper, the index moves onto the printer and slides sideways. */
+@media (max-width: 1060px) {
+  html:root { --lip: 68px; }
+  .career { width: min(var(--roll), calc(100% - 24px)); padding: 92px 0 calc(var(--lip) + 28px); grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .side h1 { font-size: clamp(88px, 27vw, 150px); }
+  .index { right: 108px; height: calc(var(--lip) - 7px); background: none; }
+  .printer { justify-content: flex-end; padding: 6px 12px 0; }
+  .printer::before { right: 50%; width: min(calc(var(--roll) + 24px), calc(100% - 4px)); transform: translateX(50%); }
+  .printer-now { display: none; }
+}
+
+@media (max-width: 900px) {
+  .receipt { padding: 44px var(--side) 40px; }
+  .receipt dl { font-size: 14px; }
+  .job { margin-top: 30px; padding-top: 30px; }
+  .job-role { font-size: 17px; }
+  .job-when, .job-span { font-size: 15px; }
+  .job h4, .price { font-size: 16px; }
+  .colophon { padding-bottom: calc(var(--lip) + 28px); }
+}
+
+/* Saved as a PDF, the receipt is the CV: two plain pages, nothing else. */
+@media print {
+  @page { size: A4; margin: 11mm 16mm 9mm; }
+  html, body { background: #fff; }
+  .bar, .menu, .printer, .side, .live, .motto, .colophon, .bars, #cursor-head, .cursor-dot { display: none !important; }
+  .career { display: block; width: auto; padding: 0; }
+  .feed { filter: none; }
+  .paper-only { display: block; }
+  .receipt-top > p { max-width: none; margin-top: 8px !important; font-size: 13pt; font-weight: 500; letter-spacing: -0.015em; }
+  .receipt { padding: 0; background: none; -webkit-mask: none; mask: none; animation: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .receipt-top h2, .total { font-size: 28pt; }
+  .thanks { margin-top: 10px !important; }
+  .receipt dl { margin-top: 14px; }
+  .job, .receipt-end { margin-top: 15px; padding-top: 14px; }
+  .job h3 { font-size: 18pt; }
+  .job ul { margin-top: 11px; gap: 8px; }
+  .job li, .job header { break-inside: avoid; }
+  .job header { break-after: avoid; }
+  .job li p { max-width: none; font-size: 9.5pt; line-height: 1.36; }
+  .job h4, .price, .job-when, .job-span { font-size: 11pt; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) { .side h1 { font-size: 27vh; } }

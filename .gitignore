@@ -1,2 +1,5 @@
 /generated-artifacts/
 __pycache__/
+
+# Personal: the CV is added on the host, never committed.
+/assets/Paul-Kalaba-CV.pdf

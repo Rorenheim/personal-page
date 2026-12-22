@@ -1,20 +1,15 @@
 (() => {
   window.addEventListener("pageswap", (event) => {
-    if (event.viewTransition) event.viewTransition.skipTransition();
+    if (!event.viewTransition) return;
+    event.viewTransition.ready.catch(() => {});
+    event.viewTransition.skipTransition();
   });
 
+  const root = document.documentElement;
   let fieldReady = false;
   document.addEventListener("field-ready", () => {
     fieldReady = true;
   }, { once: true });
-
-  function arriveFlag() {
-    try {
-      return sessionStorage.getItem("home-return") === "arrive";
-    } catch {
-      return false;
-    }
-  }
 
   function clearArrive() {
     try {
@@ -24,15 +19,20 @@
     } catch {}
   }
 
+  let arriving = false;
+
   function uncoverArrive() {
-    const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let finished = false;
     const done = () => {
+      if (finished) return;
+      finished = true;
       root.classList.remove("is-arriving", "is-uncovering");
       document.getElementById("arrive-cover")?.remove();
       root.style.removeProperty("--back-ox");
       root.style.removeProperty("--back-oy");
       clearArrive();
+      arriving = false;
     };
     if (reduced || !root.classList.contains("is-arriving")) {
       done();
@@ -63,19 +63,23 @@
     window.setTimeout(start, 4000);
   }
 
-  if (arriveFlag()) {
-    document.documentElement.classList.add("is-arriving");
+  // Only the homepage's inline script sets `is-arriving`; any other page drops a leftover Back flag.
+  function syncArrive() {
+    if (!root.classList.contains("is-arriving")) {
+      clearArrive();
+      return;
+    }
+    if (arriving) return;
+    arriving = true;
+    root.classList.remove("is-loading");
     document.getElementById("loader")?.remove();
     waitToUncover();
-    return;
   }
 
-  window.addEventListener("pageshow", () => {
-    if (!arriveFlag()) return;
-    document.documentElement.classList.add("is-arriving");
-    document.getElementById("loader")?.remove();
-    waitToUncover();
-  });
+  syncArrive();
+  window.addEventListener("pageshow", syncArrive);
+  document.addEventListener("prerenderingchange", syncArrive);
+  if (arriving) return;
 
   const loader = document.getElementById("loader");
   if (!loader) return;

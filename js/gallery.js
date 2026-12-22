@@ -24,94 +24,157 @@
   });
 
   const galleries = [...document.querySelectorAll(".post-gallery")];
-  if (!galleries.length) return;
+  const groups = [...document.querySelectorAll(".post")]
+    .map((post) => [...post.querySelectorAll(".post-media img")])
+    .filter((images) => images.length);
+  if (!groups.length) return;
 
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const dialog = document.createElement("dialog");
   dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", "Larger image");
   dialog.innerHTML = `
-    <button type="button" class="round-button lightbox-close" aria-label="Close">${icon("M5 5l10 10M15 5L5 15")}</button>
-    <button type="button" class="round-button lightbox-prev" aria-label="Previous image">${icon("M16 10H4M9 5l-5 5 5 5")}</button>
-    <figure>
-      <img alt="">
-      <figcaption></figcaption>
-    </figure>
-    <button type="button" class="round-button lightbox-next" aria-label="Next image">${icon("M4 10h12M11 5l5 5-5 5")}</button>
+    <div class="lightbox-shade"></div>
+    <img alt="">
+    <div class="lightbox-bar">
+      <div class="steps">
+        <button type="button" data-step="-1" aria-label="Previous image">${icon("M16 10H4M9 5l-5 5 5 5")}</button>
+        <button type="button" data-step="1" aria-label="Next image">${icon("M4 10h12M11 5l5 5-5 5")}</button>
+        <button type="button" data-close aria-label="Close">${icon("M5 5l10 10M15 5L5 15")}</button>
+      </div>
+    </div>
   `;
   document.body.append(dialog);
 
+  const shade = dialog.querySelector(".lightbox-shade");
+  const bar = dialog.querySelector(".lightbox-bar");
   const frame = dialog.querySelector("img");
-  const caption = dialog.querySelector("figcaption");
-  const prev = dialog.querySelector(".lightbox-prev");
-  const next = dialog.querySelector(".lightbox-next");
+  const arrows = [...dialog.querySelectorAll("[data-step]")];
+  const OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
   let shots = [];
   let index = 0;
+  let closing = false;
 
-  function show(nextIndex) {
-    index = (nextIndex + shots.length) % shots.length;
+  // The size is known before the picture shows, so nothing moves once it is there.
+  function place() {
     const shot = shots[index];
-    frame.src = shot.src;
-    frame.alt = shot.alt;
-    caption.textContent = shot.alt;
-    caption.hidden = !shot.alt;
-    const multi = shots.length > 1;
-    prev.hidden = !multi;
-    next.hidden = !multi;
-  }
-
-  function open(list, start) {
-    shots = list;
-    show(start);
-    if (!dialog.open) dialog.showModal();
-  }
-
-  galleries.forEach((gallery) => {
-    const images = [...gallery.querySelectorAll("img")];
-    images.forEach((img, i) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "post-zoom";
-      button.setAttribute("aria-haspopup", "dialog");
-      button.setAttribute("aria-label", img.alt ? `View larger: ${img.alt}` : "View larger image");
-      img.before(button);
-      button.append(img);
-      button.addEventListener("click", () => {
-        open(images.map((el) => ({ src: el.currentSrc || el.src, alt: el.alt })), i);
-      });
+    const side = window.innerWidth > 900 ? 48 : 12;
+    const top = window.innerWidth > 900 ? 32 : 16;
+    const width = window.innerWidth - side * 2;
+    const height = window.innerHeight - top * 2 - 64;
+    const scale = Math.min(width / shot.naturalWidth, height / shot.naturalHeight, 1.5);
+    const w = shot.naturalWidth * scale;
+    const h = shot.naturalHeight * scale;
+    Object.assign(frame.style, {
+      width: `${w}px`,
+      height: `${h}px`,
+      left: `${(window.innerWidth - w) / 2}px`,
+      top: `${top + (height - h) / 2}px`,
     });
-  });
+  }
 
-  prev.addEventListener("click", () => show(index - 1));
-  next.addEventListener("click", () => show(index + 1));
-  dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
+  function show(next) {
+    shots[index].style.visibility = "";
+    index = (next + shots.length) % shots.length;
+    const shot = shots[index];
+    frame.src = shot.currentSrc || shot.src;
+    frame.alt = shot.alt;
+    arrows.forEach((button) => { button.hidden = shots.length < 2; });
+    place();
+  }
 
-  dialog.addEventListener("click", (event) => {
-    if (dialog.querySelector("figure").contains(event.target)) return;
-    if (event.target.closest("button")) return;
+  // From the picture's place in the post to its place on screen, or back.
+  function travel(back) {
+    const from = shots[index].getBoundingClientRect();
+    const to = frame.getBoundingClientRect();
+    const small = { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` };
+    const steps = [small, { transform: "none" }];
+    const timing = { duration: reduced.matches ? 0 : back ? 320 : 480, easing: OUT, fill: "both" };
+    const fade = [{ opacity: 0 }, { opacity: 1 }];
+    if (back) { steps.reverse(); fade.reverse(); }
+    shade.animate(fade, timing);
+    bar.animate(fade, timing);
+    return frame.animate(steps, timing).finished;
+  }
+
+  // An open dialog covers everything else, so the page's dot cursor has to come along.
+  function carryCursor(home) {
+    document.querySelectorAll("#cursor-head, .cursor-dot").forEach((dot) => home.append(dot));
+  }
+
+  async function open(list, start) {
+    if (dialog.open) return;
+    shots = list;
+    index = start;
+    // Lazy or slow pictures: wait until the real size is known.
+    await list[start].decode().catch(() => {});
+    if (!list[start].naturalWidth) return;
+    show(start);
+    await frame.decode().catch(() => {});
+    if (dialog.open) return;
+    // Ready before it opens, so the first thing seen is the picture in its place.
+    dialog.showModal();
+    carryCursor(dialog);
+    shots[index].style.visibility = "hidden";
+    travel(false);
+  }
+
+  async function close() {
+    if (closing || !dialog.open) return;
+    closing = true;
+    await travel(true).catch(() => {});
+    shots[index].style.visibility = "";
+    carryCursor(document.body);
     dialog.close();
-  });
+    [frame, shade, bar].forEach((part) => part.getAnimations().forEach((animation) => animation.cancel()));
+    closing = false;
+  }
 
-  dialog.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      show(index - 1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      show(index + 1);
+  function step(by) {
+    if (closing || shots.length < 2) return;
+    show(index + by);
+    shots[index].style.visibility = "hidden";
+    frame.getAnimations().forEach((animation) => animation.cancel());
+    if (!reduced.matches) {
+      frame.animate([{ opacity: 0, transform: `translateX(${by * 40}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: OUT });
     }
-  });
+  }
 
-  const figure = dialog.querySelector("figure");
-  let swipe = null;
-  figure.addEventListener("pointerdown", (event) => {
-    swipe = event.clientX;
+  groups.forEach((images) => images.forEach((img, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "post-zoom";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-label", img.alt ? `View larger: ${img.alt}` : "View larger image");
+    img.before(button);
+    button.append(img);
+    button.addEventListener("click", () => open(images, i));
+  }));
+
+  arrows.forEach((button) => button.addEventListener("click", () => step(Number(button.dataset.step))));
+  dialog.addEventListener("cancel", (event) => { event.preventDefault(); close(); });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") step(1);
   });
-  figure.addEventListener("pointerup", (event) => {
-    if (swipe == null) return;
+  // The page behind stays where it is.
+  dialog.addEventListener("wheel", (event) => event.preventDefault(), { passive: false });
+  window.addEventListener("resize", () => { if (dialog.open) place(); });
+
+  let swipe = null;
+  let swiped = false;
+  dialog.addEventListener("pointerdown", (event) => { swipe = event.clientX; swiped = false; });
+  dialog.addEventListener("pointerup", (event) => {
+    if (swipe === null) return;
     const dx = event.clientX - swipe;
     swipe = null;
-    if (shots.length > 1 && Math.abs(dx) > 48) show(index + (dx < 0 ? 1 : -1));
+    swiped = Math.abs(dx) > 48;
+    if (swiped) step(dx < 0 ? 1 : -1);
   });
-  figure.addEventListener("pointercancel", () => { swipe = null; });
+  dialog.addEventListener("click", (event) => {
+    if (swiped || (event.target.closest("button") && !event.target.closest("[data-close]"))) return;
+    close();
+  });
 
   const narrow = window.matchMedia("(max-width: 900px)");
 

@@ -17,24 +17,10 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#e7e7e7">
+  <meta name="theme-color" content="#08080a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Doto:ROND,wght@100,600&family=Inter:wght@500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var nav = performance.getEntriesByType("navigation")[0];
-      var type = nav && nav.type;
-      var same = false;
-      try { same = new URL(document.referrer).origin === location.origin; } catch (e) {}
-      if (type === "back_forward" || type === "prerender" || (type === "navigate" && same)) {
-        document.documentElement.classList.add("is-returning");
-        return;
-      }
-      document.documentElement.classList.add("is-loading");
-    })();
-  </script>
-  <link rel="modulepreload" href="js/drift.js">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Doto:ROND,wght@100,800&family=Inter:opsz,wght@14..32,500..600&display=swap" rel="stylesheet">
   <script type="speculationrules">
   {
     "prerender": [{
@@ -43,21 +29,16 @@
     }]
   }
   </script>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="page page-principles">
-  <div id="loader" data-hold="field" role="status" aria-label="Loading">
-    <span class="loader-rule"></span>
-  </div>
-  <div id="field" aria-hidden="true"></div>
+<body>
   <header class="bar"></header>
 
-  <main class="page-main">
-    <header class="page-head">
-      <h1 class="page-title">Guiding principles</h1>
-      <p class="page-lede">and non-negotiables</p>
-    </header>
+  <main class="sheet">
+    <h1 class="giant">Guiding principles</h1>
+    <p class="note">and non-negotiables</p>
 
     <!-- Draft principles. Edit freely. -->
     <ol class="tenets">
@@ -135,19 +116,17 @@
   </main>
 
   <footer class="colophon">
-    <span class="ink year" id="year"><span class="ink-rim" aria-hidden="true">2026</span><span class="ink-face">2026</span></span>
-    <nav class="colophon-legal" aria-label="Legal">
-      <a class="ink" href="imprint.html"><span class="ink-rim" aria-hidden="true">Imprint</span><span class="ink-face">Imprint</span></a>
-      <a class="ink" href="privacy.html"><span class="ink-rim" aria-hidden="true">Privacy policy</span><span class="ink-face">Privacy policy</span></a>
+    <span id="year">2026</span>
+    <nav aria-label="Legal">
+      <a href="imprint.html">Imprint</a>
+      <a href="privacy.html">Privacy policy</a>
     </nav>
-    <time class="ink now" id="now" datetime=""><span class="ink-rim" aria-hidden="true"></span><span class="ink-face">––</span></time>
+    <time id="now" datetime="">––</time>
   </footer>
 
   <script src="js/loader.js"></script>
-  <script type="module" src="js/drift.js"></script>
   <script src="js/menu.js"></script>
-  <script src="js/reveal.js"></script>
-  <script src="js/widgets.js?v=7"></script>
+  <script src="js/home.js"></script>
   <script src="js/cursor.js"></script>
 </body>
 </html>

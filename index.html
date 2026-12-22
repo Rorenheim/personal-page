@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paul Kalaba · Product Manager, Pricing and Monetization</title>
+  <title>Paul Kalaba · Product Builder</title>
   <meta name="description" content="Paul Kalaba is a product manager with ten years in fintech and tech, focused on growth, pricing, and monetization. Product at Qonto, previously Head of Product at Embea and Group Product Manager at VTB Bank.">
   <meta name="author" content="Paul Kalaba">
   <link rel="canonical" href="https://kalaba.me/">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Paul Kalaba">
   <meta property="og:url" content="https://kalaba.me/">
-  <meta property="og:title" content="Paul Kalaba · Product Manager">
+  <meta property="og:title" content="Paul Kalaba · Product Builder">
   <meta property="og:description" content="Ten years building products in fintech and tech, focused on growth, pricing, and monetization.">
   <meta property="og:image" content="https://kalaba.me/assets/portrait-settle.jpg">
   <meta property="og:image:width" content="1280">
@@ -74,7 +74,8 @@
       function coverArrive() {
         var flag = null;
         try { flag = sessionStorage.getItem("home-return"); } catch (e) {}
-        if (flag !== "arrive") return false;
+        var age = Date.now() - Number(flag);
+        if (!(age >= 0 && age < 10000)) return false;
         document.documentElement.classList.add("is-arriving");
         try {
           document.documentElement.style.setProperty("--back-ox", sessionStorage.getItem("home-return-ox") || "50%");
@@ -83,13 +84,14 @@
         if (!document.getElementById("arrive-cover")) {
           var s = document.createElement("style");
           s.id = "arrive-cover";
-          s.textContent = "html.is-arriving{overflow:hidden}html.is-arriving::before{content:'';position:fixed;inset:0;z-index:12000;background:#fff;clip-path:circle(150vmax at var(--back-ox,50%) var(--back-oy,0px));pointer-events:none}html.is-arriving #loader{display:none!important}";
+          s.textContent = "html.is-arriving{overflow:hidden}html.is-arriving::before{content:'';position:fixed;inset:0;z-index:12000;background:#08080a;clip-path:circle(150vmax at var(--back-ox,50%) var(--back-oy,0px));pointer-events:none}";
           document.documentElement.appendChild(s);
         }
         return true;
       }
       coverArrive();
       window.addEventListener("pageshow", coverArrive);
+      document.addEventListener("prerenderingchange", coverArrive);
       if (document.documentElement.classList.contains("is-arriving")) return;
       var nav = performance.getEntriesByType("navigation")[0];
       var type = nav && nav.type;
@@ -99,18 +101,19 @@
         document.documentElement.classList.add("is-returning");
         return;
       }
-      document.documentElement.classList.add("is-loading");
+      document.documentElement.classList.add("is-intro");
+      // Never leave the page hidden if a script fails.
+      setTimeout(function () { document.documentElement.classList.remove("is-intro"); }, 9000);
     })();
   </script>
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#e7e7e7">
+  <meta name="theme-color" content="#08080a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Doto:ROND,wght@100,600&family=Inter:wght@500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
-  <link rel="modulepreload" href="js/fluted.js">
+  <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,600..800&family=Inter:opsz,wght@14..32,500..600&display=swap" rel="stylesheet">
   <script type="speculationrules">
   {
     "prerender": [{
@@ -119,105 +122,107 @@
     }]
   }
   </script>
-  <link rel="preload" as="image" href="assets/silhouette.png">
-  <link rel="preload" as="video" href="Silhouette%20calm%20background%20loop%20_40%20s_.mp4" type="video/mp4">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preload" as="image" href="assets/portrait-settle.jpg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <div id="loader" role="status" aria-label="Loading">
-    <span class="loader-rule"></span>
-  </div>
-  <div id="field" aria-hidden="true"></div>
-  <div class="site">
-    <main>
-      <section class="hero">
-        <h1 class="ink"><span class="ink-rim" aria-hidden="true">Hello&#8202;</span><span class="ink-face">Hello&#8202;</span></h1>
-        <p class="lede ink"><span class="ink-rim" aria-hidden="true">I am Paul. Building products is what I do.</span><span class="ink-face">I am Paul. Building products is what I do.</span></p>
-      </section>
+  <span class="seed" aria-hidden="true"></span>
+  <canvas id="stage" aria-hidden="true"></canvas>
 
-      <section class="work" id="projects" aria-label="Projects">
-        <div class="row short-a">
-          <a class="card is-light" href="about.html">
-            <div class="glyph" data-glyph="about"></div>
-            <h2>About</h2>
-          </a>
-          <a class="card" href="work.html">
-            <div class="glyph" data-glyph="work"></div>
-            <h2>Work</h2>
+  <header class="bar"></header>
+
+  <main>
+    <section class="hero">
+      <h1>Hello</h1>
+      <p class="lede">I am Paul. Building products is what I do.</p>
+    </section>
+
+    <section class="work" id="projects" aria-label="Projects">
+      <div class="row short-a">
+        <a class="card" href="about.html">
+          <div class="glyph" data-glyph="about"></div>
+          <h2>About</h2>
+        </a>
+        <a class="card" href="work.html">
+          <div class="glyph" data-glyph="work"></div>
+          <h2>Work</h2>
+        </a>
+      </div>
+
+      <div class="row feature">
+        <a class="card card-feature" href="projects.html">
+          <div class="glyph" data-glyph="projects"></div>
+          <h2>Personal projects</h2>
+        </a>
+        <div class="col">
+          <article class="card card-motto">
+            <p class="motto">
+              <span>Work hard.</span>
+              <span>Think weird.</span>
+              <span>Have fun<span class="motto-dot">.</span></span>
+            </p>
+          </article>
+          <a class="card" href="blog.html">
+            <div class="glyph" data-glyph="blog"></div>
+            <h2>Blog</h2>
           </a>
         </div>
+      </div>
 
-        <div class="row feature">
-          <a class="card card-feature" href="projects.html">
-            <div class="glyph" data-glyph="projects"></div>
-            <h2>Personal projects</h2>
-          </a>
-          <div class="col">
-            <article class="card card-motto is-light">
-              <p class="motto">
-                <span>Work hard.</span>
-                <span>Think weird.</span>
-                <span>Have fun<span class="motto-dot">.</span></span>
-              </p>
-            </article>
-            <a class="card" href="blog.html">
-              <div class="glyph" data-glyph="blog"></div>
-              <h2>Blog</h2>
+      <div class="row short-c">
+        <div class="card card-links" id="links">
+          <div class="link-row">
+            <a href="https://www.linkedin.com/in/kalaba" rel="noreferrer">
+              <span class="glyph" data-glyph="linkedin"></span>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://github.com/Rorenheim?tab=repositories" rel="noreferrer">
+              <span class="glyph" data-glyph="github"></span>
+              <span>GitHub</span>
+            </a>
+            <a href="mailto:paul@kalaba.me">
+              <span class="glyph" data-glyph="mail"></span>
+              <span>Email</span>
             </a>
           </div>
+          <h2>Links</h2>
         </div>
+        <a class="card" href="principles.html">
+          <div class="glyph" data-glyph="principles"></div>
+          <h2>Guiding principles</h2>
+        </a>
+      </div>
 
-        <div class="row short-c">
-          <div class="card is-light card-links" id="links">
-            <div class="link-row">
-              <a href="https://www.linkedin.com/in/kalaba" rel="noreferrer">
-                <span class="glyph" data-glyph="linkedin"></span>
-                <span class="link-label">LinkedIn</span>
-              </a>
-              <a href="https://github.com/Rorenheim?tab=repositories" rel="noreferrer">
-                <span class="glyph" data-glyph="github"></span>
-                <span class="link-label">GitHub</span>
-              </a>
-              <a href="mailto:paul@kalaba.me">
-                <span class="glyph" data-glyph="mail"></span>
-                <span class="link-label">Email</span>
-              </a>
-            </div>
-            <h2>Links</h2>
-          </div>
-          <a class="card" href="principles.html">
-            <div class="glyph" data-glyph="principles"></div>
-            <h2>Guiding principles</h2>
-          </a>
-        </div>
+      <div class="row short-d">
+        <article class="card card-game" id="invaders">
+          <canvas aria-hidden="true"></canvas>
+          <div class="glyph" data-glyph="invader"></div>
+          <button type="button" class="play">Play</button>
+        </article>
+        <a class="card" href="books.html">
+          <div class="glyph" data-glyph="books"></div>
+          <h2>Book recommendations</h2>
+        </a>
+      </div>
+    </section>
+  </main>
 
-        <div class="row short-d">
-          <article class="card card-game" id="invaders">
-            <div class="glyph" data-glyph="invader"></div>
-            <button type="button" class="play">Play</button>
-            <canvas aria-hidden="true"></canvas>
-          </article>
-          <a class="card is-light" href="books.html">
-            <div class="glyph" data-glyph="books"></div>
-            <h2>Book recommendations</h2>
-          </a>
-        </div>
-      </section>
+  <footer class="colophon">
+    <span id="year">2026</span>
+    <nav aria-label="Legal">
+      <a href="imprint.html">Imprint</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+    <time id="now" datetime="">––</time>
+  </footer>
 
-      <footer class="colophon">
-        <span class="ink year" id="year"><span class="ink-rim" aria-hidden="true">2026</span><span class="ink-face">2026</span></span>
-        <nav class="colophon-legal" aria-label="Legal">
-          <a class="ink" href="imprint.html"><span class="ink-rim" aria-hidden="true">Imprint</span><span class="ink-face">Imprint</span></a>
-          <a class="ink" href="privacy.html"><span class="ink-rim" aria-hidden="true">Privacy policy</span><span class="ink-face">Privacy policy</span></a>
-        </nav>
-        <time class="ink now" id="now" datetime=""><span class="ink-rim" aria-hidden="true"></span><span class="ink-face">––</span></time>
-      </footer>
-    </main>
-  </div>
   <script src="js/loader.js"></script>
-  <script type="module" src="js/fluted.js"></script>
-  <script src="js/widgets.js?v=9"></script>
-  <script src="js/sky.js?v=10"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/glyphs.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/stage.js"></script>
   <script src="js/invaders.js"></script>
   <script src="js/cursor.js"></script>
   <script src="js/page-prefetch.js" defer></script>

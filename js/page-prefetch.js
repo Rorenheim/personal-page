@@ -14,12 +14,8 @@
   ];
   const resources = [
     ["css/pages.css"],
-    ["js/menu.js"],
-    ["js/carousel.js"],
-    ["assets/projects/casseo1-640.jpg", "image"],
-    ["assets/projects/casseo2-640.jpg", "image"],
-    ["assets/projects/casseo3-640.jpg", "image"],
-    ["assets/projects/casseo4-640.jpg", "image"],
+    ["css/work.css"],
+    ["assets/projects/rory-film.jpg", "image"],
   ];
 
   function addPrefetch(href, as) {
@@ -30,17 +26,9 @@
     document.head.append(link);
   }
 
-  function addModulePreload(href) {
-    const link = document.createElement("link");
-    link.rel = "modulepreload";
-    link.href = href;
-    document.head.append(link);
-  }
-
   function warmNextPages() {
     documents.forEach((path) => addPrefetch(path));
     resources.forEach(([path, as]) => addPrefetch(path, as));
-    addModulePreload("js/drift.js");
   }
 
   function schedule() {

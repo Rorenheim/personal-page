@@ -38,24 +38,10 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#e7e7e7">
+  <meta name="theme-color" content="#08080a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Inter:wght@500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var nav = performance.getEntriesByType("navigation")[0];
-      var type = nav && nav.type;
-      var same = false;
-      try { same = new URL(document.referrer).origin === location.origin; } catch (e) {}
-      if (type === "back_forward" || type === "prerender" || (type === "navigate" && same)) {
-        document.documentElement.classList.add("is-returning");
-        return;
-      }
-      document.documentElement.classList.add("is-loading");
-    })();
-  </script>
-  <link rel="modulepreload" href="js/drift.js">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Doto:ROND,wght@100,800&family=Inter:opsz,wght@14..32,500..600&display=swap" rel="stylesheet">
   <script type="speculationrules">
   {
     "prerender": [{
@@ -64,58 +50,45 @@
     }]
   }
   </script>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="page page-about">
-  <div id="loader" data-hold="field" role="status" aria-label="Loading">
-    <span class="loader-rule"></span>
-  </div>
-  <div id="field" aria-hidden="true"></div>
+<body>
   <header class="bar"></header>
 
-  <main class="page-main">
-    <section class="about-intro">
-      <figure class="portrait">
-        <video src="assets/portrait-settle.mp4" poster="assets/portrait-settle.jpg" muted playsinline autoplay preload="auto" aria-label="Portrait of Paul Kalaba"></video>
-      </figure>
-      <div>
-        <h1 class="page-title">Paul Kalaba</h1>
-        <p class="about-role">Product @ Qonto</p>
-      </div>
-    </section>
-
-    <article class="paper prose about-article">
-      <p>Hi, I’m Paul Kalaba. Building products is what I do.</p>
+  <main class="sheet about">
+    <div class="about-text">
+      <h1 class="giant">About</h1>
+      <p class="about-role">Product @ Qonto</p>
+      <p class="about-first">Hi, I’m Paul Kalaba. Building products is what I do.</p>
       <p>Ten years of it now, mostly in fintech and tech with a focus on growth and monetization. I've had the chance to experience both sides of growth: building from zero and helping products grow into multi-million-euro businesses. The best part hasn't changed since day one: imagining what could be different, seeing potential beyond the way things are, and having the chance to make it real.</p>
       <p>I believe good products make complicated things feel simple, and if it requires revisiting status quo, so be it. That means questioning existing processes, challenging unnecessary complexity, and never accepting friction just because it's always been there. Ultimately, what matters is whether people find it useful and whether the business moves forward because of it.</p>
       <p>My approach to leadership is built around ownership and shared knowledge. I want everyone on the team to think like a product manager and see the product through the eyes of a customer. To understand what they're building, why it matters, and what success looks like. I value independent thinking, honest conversations, and people who don't need permission to care.</p>
       <p>And if product ever stops being fun, something went wrong. So far it hasn’t.</p>
-
       <div class="about-contact">
-        <a class="button" href="mailto:paul@kalaba.me">
-          Contact me
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-        </a>
-        <span class="about-contact-mail">paul@kalaba.me</span>
+        <a class="btn" href="mailto:paul@kalaba.me">Contact me</a>
+        <span>paul@kalaba.me</span>
       </div>
-    </article>
+    </div>
+    <figure class="portrait">
+      <video src="assets/portrait-settle.mp4" poster="assets/portrait-settle.jpg" muted playsinline autoplay preload="auto" aria-label="Portrait of Paul Kalaba"></video>
+    </figure>
   </main>
 
   <footer class="colophon">
-    <span class="ink year" id="year"><span class="ink-rim" aria-hidden="true">2026</span><span class="ink-face">2026</span></span>
-    <nav class="colophon-legal" aria-label="Legal">
-      <a class="ink" href="imprint.html"><span class="ink-rim" aria-hidden="true">Imprint</span><span class="ink-face">Imprint</span></a>
-      <a class="ink" href="privacy.html"><span class="ink-rim" aria-hidden="true">Privacy policy</span><span class="ink-face">Privacy policy</span></a>
+    <span id="year">2026</span>
+    <nav aria-label="Legal">
+      <a href="imprint.html">Imprint</a>
+      <a href="privacy.html">Privacy policy</a>
     </nav>
-    <time class="ink now" id="now" datetime=""><span class="ink-rim" aria-hidden="true"></span><span class="ink-face">––</span></time>
+    <time id="now" datetime="">––</time>
   </footer>
 
   <script src="js/loader.js"></script>
-  <script type="module" src="js/drift.js"></script>
   <script src="js/menu.js"></script>
+  <script src="js/home.js"></script>
   <script src="js/portrait.js"></script>
-  <script src="js/widgets.js?v=7"></script>
   <script src="js/cursor.js"></script>
 </body>
 </html>

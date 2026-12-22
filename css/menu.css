@@ -1,0 +1,202 @@
+/* One navigation for every page. Wide screens show the pages in a bar that leaves on the
+   way down and returns on the way up. Small screens open them as a full sheet. */
+:root {
+  --nav-ink: #111;
+  --nav-back: rgba(231, 231, 231, 0.86);
+  --nav-sheet: #e7e7e7;
+  --nav-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-dark {
+  --nav-ink: #f2f2f2;
+  --nav-back: rgba(24, 24, 24, 0.86);
+  --nav-sheet: #181818;
+}
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 76px;
+  padding: 0 max(40px, calc((100vw - var(--work, 1240px)) / 2));
+  color: var(--nav-ink);
+  font: 500 16px/1 Inter, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.02em;
+  transition: transform 0.6s var(--nav-out);
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--nav-back);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.bar.is-solid::before { opacity: 1; }
+.menu-open .bar::before { opacity: 0; }
+html:not(.menu-open) .bar.is-away:not(:has(:focus-visible)) { transform: translateY(-101%); }
+
+.bar a { color: inherit; text-decoration: none; }
+
+.back-home { display: inline-flex; align-items: center; gap: 8px; height: 44px; }
+.back-home svg { width: 18px; height: 18px; transition: transform 0.5s var(--nav-out); }
+
+.nav, .nav-more { position: relative; display: flex; }
+.nav { margin-left: -14px; }
+.nav-more { margin: 0 -14px 0 auto; }
+
+.nav a, .nav-more a {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  opacity: 0.68;
+  transition: opacity 0.3s;
+}
+
+.nav a[aria-current="page"] { opacity: 1; }
+
+/* The one red dot moves to whatever is pointed at, then goes home to the current page. */
+.nav-dot {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #f43325;
+  transform: translateX(var(--x, 0)) scale(0);
+  transition: transform 0.55s cubic-bezier(0.3, 1.3, 0.4, 1);
+  pointer-events: none;
+}
+
+.nav-dot.is-on { transform: translateX(var(--x, 0)); }
+
+@media (hover: hover) {
+  .nav a:hover, .nav-more a:hover { opacity: 1; }
+  .back-home:hover svg { transform: translateX(-4px); }
+}
+
+.menu-toggle { display: none; }
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 104px 20px 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--nav-sheet);
+  color: var(--nav-ink);
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+  clip-path: inset(0 0 100%);
+  transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.menu[hidden] { display: none; }
+.menu-open { overflow: hidden; }
+.menu-open .menu { clip-path: inset(0); transition: clip-path 0.7s var(--nav-out); }
+
+.menu a { color: inherit; text-decoration: none; }
+
+.menu-pages ol { margin: 0; padding: 0; list-style: none; }
+
+.menu-pages li { opacity: 0; transform: translateY(28px); transition: opacity 0.2s, transform 0.2s; }
+
+.menu-open .menu-pages li {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s, transform 0.9s var(--nav-out);
+  transition-delay: calc(var(--i) * 40ms + 90ms);
+}
+
+.menu-pages a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.17em 0;
+  font-size: clamp(32px, min(10.6vw, 6.4vh), 60px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.menu-pages a[aria-current="page"]::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f43325;
+}
+
+.menu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; font-size: 16px; font-weight: 500; letter-spacing: -0.02em; }
+.menu-foot nav { display: flex; gap: 22px; }
+.menu-foot a { padding: 12px 0; }
+.menu-legal { opacity: 0.68; }
+
+.bar a:focus-visible, .menu-toggle:focus-visible, .menu a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+
+@media (max-width: 900px) {
+  .bar { height: 64px; padding: 0 16px; }
+  .nav, .nav-more { display: none; }
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+  }
+  .menu-toggle-lines { position: relative; order: 1; width: 22px; height: 9px; }
+  .menu-toggle-lines span { position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform 0.5s var(--nav-out); }
+  .menu-toggle-lines span:last-child { top: 7px; }
+  .menu-open .menu-toggle-lines span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu-open .menu-toggle-lines span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+}
+
+@media (min-width: 901px) { .menu { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar, .bar *, .menu, .menu * { transition: none !important; }
+}
+
+/* Back covers the subpage in the homepage's own dark, from the button. The homepage then opens out of it. */
+
+html.is-leaving { overflow: hidden; }
+
+.leave-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+}
+
+.leave-sheet {
+  position: absolute;
+  inset: 0;
+  background: #08080a;
+  clip-path: circle(0 at var(--ox, 100%) var(--oy, 0));
+  transition: clip-path 1.05s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.leave-cover.is-covering .leave-sheet {
+  clip-path: circle(150vmax at var(--ox, 100%) var(--oy, 0));
+}

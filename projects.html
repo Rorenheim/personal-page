@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="theme-dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,24 +17,10 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#181818">
+  <meta name="theme-color" content="#08080a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,600&family=Inter:wght@500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      var nav = performance.getEntriesByType("navigation")[0];
-      var type = nav && nav.type;
-      var same = false;
-      try { same = new URL(document.referrer).origin === location.origin; } catch (e) {}
-      if (type === "back_forward" || type === "prerender" || (type === "navigate" && same)) {
-        document.documentElement.classList.add("is-returning");
-        return;
-      }
-      document.documentElement.classList.add("is-loading");
-    })();
-  </script>
-  <link rel="modulepreload" href="js/drift.js">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Doto:ROND,wght@100,800&family=Inter:opsz,wght@14..32,500..600&display=swap" rel="stylesheet">
   <script type="speculationrules">
   {
     "prerender": [{
@@ -43,116 +29,179 @@
     }]
   }
   </script>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/menu.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
-<body class="page page-projects">
-  <div id="loader" data-hold="field" role="status" aria-label="Loading">
-    <span class="loader-rule"></span>
-  </div>
-  <div id="field" aria-hidden="true"></div>
+<body class="has-strip">
   <header class="bar"></header>
 
-  <main class="page-main">
-    <header class="page-head">
-      <h1 class="page-title">Personal projects</h1>
-      <p class="page-lede">Things I build on the side, mostly to scratch my own itch.</p>
-    </header>
-
+  <main class="sheet projects">
+    <div class="side">
+      <h1>Personal projects</h1>
+      <nav class="index" aria-label="Projects">
+        <ol>
+          <li><a href="#rory"><span class="index-name">Rory</span></a></li>
+          <li><a href="#casseo"><span class="index-name">Casseo</span></a></li>
+          <li><a href="#dynodocy"><span class="index-name">//dynodocy</span></a></li>
+          <li><a href="#doch"><span class="index-name">DOCH app</span></a></li>
+          <li><a href="#portfolio-optimizer"><span class="index-name">Portfolio optimizer</span></a></li>
+          <li><a href="#kalabot"><span class="index-name">Kalabot</span></a></li>
+        </ol>
+      </nav>
+    </div>
     <!--
-      One slide per project. Each slide picks its own grid with data-layout (a to e, screens for four phone screenshots, docs for a logo and three wide screenshots, pair for two phone screenshots, trio for three wide images, or quad for a 2 × 2 of text and three wide images).
-      To swap a placeholder for a real image, put <img src="..." alt="..."> inside the figure
-      and remove the figcaption.
+      New project: copy an article, give it an id, and add that id to the index.
+      Each detail names a screenshot (data-shot, counted from 0) and the part of it the
+      viewfinder shows (data-box: left, top, width, height, as fractions). Film chapters
+      use data-time.
     -->
-    <section class="carousel" data-carousel aria-roledescription="carousel" aria-label="Personal projects">
-      <div class="carousel-viewport">
-        <div class="carousel-track">
-          <article class="slide" id="casseo" data-layout="screens" aria-roledescription="slide" aria-label="Casseo, 1 of 5">
-            <div class="tile t-name" style="--t:0"><h2>Casseo</h2></div>
-            <div class="tile t-desc" style="--t:1">
-              <p>A forever-free offline audio player. Smart categories sort your music by how you listen, and the whole player is yours to customize.</p>
-              <a class="t-status t-link" href="https://play.google.com/store/apps/details?id=com.casseo.myapp" rel="noreferrer">Free on Google Play<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg></a>
+          <article class="project" id="rory">
+            <h2>Rory</h2>
+            <div class="project-stage">
+              <div class="view film"><a class="film-start" href="https://youtu.be/Q4-8Ns4uhDo" data-youtube="Q4-8Ns4uhDo" aria-label="Play the Rory launch film" rel="noreferrer"><img src="assets/projects/rory-film.jpg" width="1280" height="720" alt="Rory, voice control for your HTPC Linux PC"><span class="btn"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5z"/></svg><span>Play</span></span></a></div>
+              <ol class="details">
+                <li><button type="button" data-time="3.9">Wake word</button></li>
+                <li><button type="button" data-time="20">Start a game</button></li>
+                <li><button type="button" data-time="30">Mid-game</button></li>
+                <li><button type="button" data-time="56">Take a note</button></li>
+                <li><button type="button" data-time="62.8">How it works</button></li>
+              </ol>
             </div>
-            <figure class="tile t-shot t-phone" style="--t:2"><img src="assets/projects/casseo1-640.jpg" srcset="assets/projects/casseo1-640.jpg 640w, assets/projects/casseo1.jpg 1152w" sizes="(max-width: 900px) calc(50vw - 24px), 260px" width="640" height="1310" decoding="async" alt="Casseo home screen: search, a Shuffle button for 1931 tracks, History and Favorites, and the most played albums."></figure>
-            <figure class="tile t-shot t-phone" style="--t:3"><img src="assets/projects/casseo2-640.jpg" srcset="assets/projects/casseo2-640.jpg 640w, assets/projects/casseo2.jpg 1152w" sizes="(max-width: 900px) calc(50vw - 24px), 260px" width="640" height="1314" decoding="async" alt="Casseo Lists screen: playlists as round dot-art covers, with a red button to create a new list."></figure>
-            <figure class="tile t-shot t-phone" style="--t:4"><img src="assets/projects/casseo3-640.jpg" srcset="assets/projects/casseo3-640.jpg 640w, assets/projects/casseo3.jpg 1152w" sizes="(max-width: 900px) calc(50vw - 24px), 260px" width="640" height="1330" decoding="async" alt="Never listened, a smart category of 30 tracks with Play and Shuffle buttons."></figure>
-            <figure class="tile t-shot t-phone" style="--t:5"><img src="assets/projects/casseo4-640.jpg" srcset="assets/projects/casseo4-640.jpg 640w, assets/projects/casseo4.jpg 1152w" sizes="(max-width: 900px) calc(50vw - 24px), 260px" width="640" height="1317" decoding="async" alt="Casseo now playing screen with album art, a progress bar, and playback controls."></figure>
+            <div class="project-text">
+              <p>A local AI assistant for Linux. Voice control for the PC under your TV.</p>
+              <a href="https://github.com/Rorenheim/rory-voice-pilot" rel="noreferrer">GitHub</a>
+            </div>
           </article>
-
-          <article class="slide" id="dynodocy" data-layout="docs" aria-roledescription="slide" aria-label="//dynodocy, 2 of 5">
-            <div class="tile t-name" style="--t:0"><h2>//dynodocy</h2></div>
-            <figure class="tile t-shot t-logo" style="--t:1"><img src="assets/projects/dynodocy_logo.jpg" width="1024" height="1024" decoding="async" alt="The //dynodocy logo: a black page with a red folded corner and a portrait in profile."></figure>
-            <div class="tile t-desc" style="--t:2">
+          <article class="project" id="casseo">
+            <h2>Casseo</h2>
+            <div class="project-stage">
+              <div class="view">
+                <div class="board is-phones" style="--ar:2.07">
+                  <div class="shots">
+                    <figure><img loading="lazy" src="assets/projects/casseo1-640.jpg" srcset="assets/projects/casseo1-640.jpg 640w, assets/projects/casseo1.jpg 1152w" sizes="1200px" width="640" height="1310" decoding="async" alt="Casseo home screen: search, a Shuffle button for 1931 tracks, History and Favorites, and the most played albums."></figure>
+                    <figure><img loading="lazy" src="assets/projects/casseo2-640.jpg" srcset="assets/projects/casseo2-640.jpg 640w, assets/projects/casseo2.jpg 1152w" sizes="1200px" width="640" height="1314" decoding="async" alt="Casseo Lists screen: playlists as round dot-art covers, with a red button to create a new list."></figure>
+                    <figure><img loading="lazy" src="assets/projects/casseo3-640.jpg" srcset="assets/projects/casseo3-640.jpg 640w, assets/projects/casseo3.jpg 1152w" sizes="1200px" width="640" height="1330" decoding="async" alt="Never listened, a smart category of 30 tracks with Play and Shuffle buttons."></figure>
+                    <figure><img loading="lazy" src="assets/projects/casseo4-640.jpg" srcset="assets/projects/casseo4-640.jpg 640w, assets/projects/casseo4.jpg 1152w" sizes="1200px" width="640" height="1317" decoding="async" alt="Casseo now playing screen with album art, a progress bar, and playback controls."></figure>
+                  </div>
+                </div>
+              </div>
+              <ol class="details">
+                <li><button type="button" data-shot="0" data-box=".0 .17 1 .3">Shuffle</button></li>
+                <li><button type="button" data-shot="2" data-box="0 .08 1 .36">Smart category</button></li>
+                <li><button type="button" data-shot="1" data-box="0 .19 1 .59">Lists</button></li>
+                <li><button type="button" data-shot="3" data-box="0 .5 1 .5">Player</button></li>
+              </ol>
+            </div>
+            <div class="project-text">
+              <p>A forever-free offline audio player. Smart categories sort your music by how you listen, and the whole player is yours to customize.</p>
+              <a href="https://play.google.com/store/apps/details?id=com.casseo.myapp" rel="noreferrer">Free on Google Play</a>
+            </div>
+          </article>
+          <article class="project" id="dynodocy">
+            <h2>//dynodocy</h2>
+            <div class="project-stage">
+              <div class="view">
+                <div class="board is-trio" style="--ar:1.15">
+                  <div class="shots">
+                    <figure><img loading="lazy" src="assets/projects/dynodocy_3-1280.jpg" srcset="assets/projects/dynodocy_3-1280.jpg 1280w, assets/projects/dynodocy_3.jpg 2560w" sizes="1200px" width="1280" height="729" decoding="async" alt="The exported HTML file, with page size, margins, and print rules written as plain CSS."></figure>
+                    <figure><img loading="lazy" src="assets/projects/dynodocy_1-1280.jpg" srcset="assets/projects/dynodocy_1-1280.jpg 1280w, assets/projects/dynodocy_1.jpg 2560w" sizes="1200px" width="1280" height="716" decoding="async" alt="The //dynodocy editor: a formatting toolbar above a paginated patent description template."></figure>
+                    <figure><img loading="lazy" src="assets/projects/dynodocy_2-1280.jpg" srcset="assets/projects/dynodocy_2-1280.jpg 1280w, assets/projects/dynodocy_2.jpg 2560w" sizes="1200px" width="1280" height="709" decoding="async" alt="Page setup in //dynodocy: header and footer, page numbers, document fonts, and how images are exported."></figure>
+                  </div>
+                </div>
+              </div>
+              <ol class="details">
+                <li><button type="button" data-shot="1" data-box="0 0 .82 .6">Template</button></li>
+                <li><button type="button" data-shot="2" data-box=".235 .18 .53 .39">Page setup</button></li>
+                <li><button type="button" data-shot="2" data-box=".235 .585 .53 .35">Fonts and images</button></li>
+                <li><button type="button" data-shot="0" data-box="0 .16 .47 .64">Clean HTML</button></li>
+              </ol>
+            </div>
+            <div class="project-text">
               <p>Dynamic documents were a pain in the back, and no SaaS could fix that for me. With //dynodocy, you can upload a DOCX directly and get clean HTML in a second, ready to print to PDF. Pagination, tables, headers, and every other feature carry over automatically. Add your variables, and your dynamic template is ready.</p>
             </div>
-            <figure class="tile t-shot t-wide t-main" style="--t:3"><img src="assets/projects/dynodocy_3-1280.jpg" srcset="assets/projects/dynodocy_3-1280.jpg 1280w, assets/projects/dynodocy_3.jpg 2560w" sizes="(max-width: 900px) calc(145vw - 46px), 1080px" width="1280" height="729" decoding="async" alt="The exported HTML file, with page size, margins, and print rules written as plain CSS."></figure>
-            <figure class="tile t-shot t-wide" style="--t:4"><img src="assets/projects/dynodocy_1-1280.jpg" srcset="assets/projects/dynodocy_1-1280.jpg 1280w, assets/projects/dynodocy_1.jpg 2560w" sizes="(max-width: 900px) calc(100vw - 32px), 460px" width="1280" height="716" decoding="async" alt="The //dynodocy editor: a formatting toolbar above a paginated patent description template."></figure>
-            <figure class="tile t-shot t-wide" style="--t:5"><img src="assets/projects/dynodocy_2-1280.jpg" srcset="assets/projects/dynodocy_2-1280.jpg 1280w, assets/projects/dynodocy_2.jpg 2560w" sizes="(max-width: 900px) calc(100vw - 32px), 460px" width="1280" height="709" decoding="async" alt="Page setup in //dynodocy: header and footer, page numbers, document fonts, and how images are exported."></figure>
           </article>
-
-          <article class="slide" id="doch" data-layout="pair" aria-roledescription="slide" aria-label="DOCH app, 3 of 5">
-            <div class="tile t-name" style="--t:0"><h2>DOCH app</h2></div>
-            <div class="tile t-desc" style="--t:1">
+          <article class="project" id="doch">
+            <h2>DOCH app</h2>
+            <div class="project-stage">
+              <div class="view">
+                <div class="board is-pair" style="--ar:1.05">
+                  <div class="shots">
+                    <figure><img loading="lazy" src="assets/projects/Doch1.jpg" width="832" height="1620" decoding="async" alt="The DOCH calendar for September 2025, with event days highlighted and the 29th selected."></figure>
+                    <figure><img loading="lazy" src="assets/projects/Doch2.jpg" width="844" height="1618" decoding="async" alt="A DOCH place card for KIKI LUCKY, a matcha spot in Frankfurt, with its address and an Open in Maps button."></figure>
+                  </div>
+                </div>
+              </div>
+              <ol class="details">
+                <li><button type="button" data-shot="0" data-box="0 .14 1 .57">Calendar</button></li>
+                <li><button type="button" data-shot="1" data-box="0 .46 1 .54">Place card</button></li>
+              </ol>
+            </div>
+            <div class="project-text">
               <p>Frankfurt is a small town, and it can get a bit boring. I lead a community of 600+ foreigners here, so I built DOCH: a calendar of every event worth going to and a guide to the places we recommend, all in one app.</p>
             </div>
-            <figure class="tile t-shot t-phone" style="--t:2"><img src="assets/projects/Doch1.jpg" width="832" height="1620" decoding="async" alt="The DOCH calendar for September 2025, with event days highlighted and the 29th selected."></figure>
-            <figure class="tile t-shot t-phone" style="--t:3"><img src="assets/projects/Doch2.jpg" width="844" height="1618" decoding="async" alt="A DOCH place card for KIKI LUCKY, a matcha spot in Frankfurt, with its address and an Open in Maps button."></figure>
           </article>
-
-          <article class="slide" id="portfolio-optimizer" data-layout="quad" aria-roledescription="slide" aria-label="Portfolio optimizer, 4 of 5">
-            <div class="tile t-name" style="--t:0"><h2>Portfolio optimizer</h2></div>
-            <div class="tile t-desc" style="--t:1">
+          <article class="project" id="portfolio-optimizer">
+            <h2>Portfolio optimizer</h2>
+            <div class="project-stage">
+              <div class="view">
+                <div class="board is-trio" style="--ar:1.05">
+                  <div class="shots">
+                    <figure><img loading="lazy" src="assets/projects/portfolio1.jpg" width="1024" height="650" decoding="async" alt="The Assets step: a filtered universe of stocks and ETFs with prices and dividend yields, beside sliders for capital, risk tolerance, portfolio size, and weight limits."></figure>
+                    <figure><img loading="lazy" src="assets/projects/portfolio2.jpg" width="1024" height="630" decoding="async" alt="The Optimize step: Sharpe ratio, pure return, minimum volatility, and Black-Litterman side by side, each with expected return, volatility, and weights."></figure>
+                    <figure><img loading="lazy" src="assets/projects/portfolio3.jpg" width="1024" height="524" decoding="async" alt="The Backtest step: $50,000 grows to $148,920 from 2014 to 2024, an 11.2% CAGR, with holdings and rebalancing costs."></figure>
+                  </div>
+                </div>
+              </div>
+              <ol class="details">
+                <li><button type="button" data-shot="0" data-box=".01 .11 .62 .88">Universe</button></li>
+                <li><button type="button" data-shot="0" data-box=".615 .11 .375 .88">Constraints</button></li>
+                <li><button type="button" data-shot="1" data-box="0 .11 1 .89">Four methods</button></li>
+                <li><button type="button" data-shot="2" data-box="0 0 .98 1">Backtest</button></li>
+              </ol>
+            </div>
+            <div class="project-text">
               <p>An open-source portfolio optimizer. Pick a method (Markowitz, Max Sharpe, or Black-Litterman), then rebalance and backtest the result.</p>
             </div>
-            <figure class="tile t-shot t-wide" style="--t:2; --ratio: 1024 / 650"><img src="assets/projects/portfolio1.jpg" width="1024" height="650" decoding="async" alt="The Assets step: a filtered universe of stocks and ETFs with prices and dividend yields, beside sliders for capital, risk tolerance, portfolio size, and weight limits."></figure>
-            <figure class="tile t-shot t-wide" style="--t:3; --ratio: 1024 / 630"><img src="assets/projects/portfolio2.jpg" width="1024" height="630" decoding="async" alt="The Optimize step: Sharpe ratio, pure return, minimum volatility, and Black-Litterman side by side, each with expected return, volatility, and weights."></figure>
-            <figure class="tile t-shot t-wide" style="--t:4; --ratio: 1024 / 524"><img src="assets/projects/portfolio3.jpg" width="1024" height="524" decoding="async" alt="The Backtest step: $50,000 grows to $148,920 from 2014 to 2024, an 11.2% CAGR, with holdings and rebalancing costs."></figure>
           </article>
-
-          <article class="slide" id="kalabot" data-layout="trio" aria-roledescription="slide" aria-label="Kalabot, 5 of 5">
-            <div class="tile t-name" style="--t:0"><h2>Kalabot</h2></div>
-            <div class="tile t-desc" style="--t:1">
+          <article class="project" id="kalabot">
+            <h2>Kalabot</h2>
+            <div class="project-stage">
+              <div class="view">
+                <div class="board is-trio" style="--ar:1.16">
+                  <div class="shots">
+                    <figure><img loading="lazy" src="assets/projects/kalabot3.jpg" width="1024" height="576" decoding="async" alt="Kalabot’s behavioral layer: a message is read for who is asking, the hour, and what is waiting, then answered in a tired, busy, or open mode, drawing on memory, past episodes, and a library."></figure>
+                    <figure><img loading="lazy" src="assets/projects/kalabot2.jpg" width="1024" height="576" decoding="async" alt="A Slack thread in #checkout where Victor asks to QA checkout before the add-on upsell, and the Paul Kalaba clone replies that they should go ahead without waiting."></figure>
+                    <figure><img loading="lazy" src="assets/projects/kalabot1.jpg" width="1024" height="576" decoding="async" alt="Kalabot’s stack: FastAPI orchestrates; Qdrant, Qwen3 Embedding, and Qwen3 Reranker retrieve; a Qwen model with a QLoRA adapter served by vLLM writes; Langfuse observes."></figure>
+                  </div>
+                </div>
+              </div>
+              <ol class="details">
+                <li><button type="button" data-shot="0" data-box=".19 .17 .62 .38">Behavioral layer</button></li>
+                <li><button type="button" data-shot="0" data-box=".19 .53 .62 .3">Moods</button></li>
+                <li><button type="button" data-shot="1" data-box=".21 .3 .58 .41">In Slack</button></li>
+                <li><button type="button" data-shot="2" data-box=".09 .3 .82 .41">Stack</button></li>
+              </ol>
+            </div>
+            <div class="project-text">
               <p>Before I delegate anything to an AI version of me, it has to do the job right and stay out of the uncanny valley. Kalabot runs on Qwen with a behavioral layer that reads each situation (who’s asking, the hour, what’s already waiting) and replies the way I would.</p>
             </div>
-            <figure class="tile t-shot t-wide t-main" style="--t:2"><img src="assets/projects/kalabot3.jpg" width="1024" height="576" decoding="async" alt="Kalabot’s behavioral layer: a message is read for who is asking, the hour, and what is waiting, then answered in a tired, busy, or open mode, drawing on memory, past episodes, and a library."></figure>
-            <figure class="tile t-shot t-wide t-zoom" style="--t:3; --zoom:1.6"><img src="assets/projects/kalabot2.jpg" width="1024" height="576" decoding="async" alt="A Slack thread in #checkout where Victor asks to QA checkout before the add-on upsell, and the Paul Kalaba clone replies that they should go ahead without waiting."></figure>
-            <figure class="tile t-shot t-wide t-zoom" style="--t:4; --zoom:1.1"><img src="assets/projects/kalabot1.jpg" width="1024" height="576" decoding="async" alt="Kalabot’s stack: FastAPI orchestrates; Qdrant, Qwen3 Embedding, and Qwen3 Reranker retrieve; a Qwen model with a QLoRA adapter served by vLLM writes; Langfuse observes."></figure>
           </article>
-        </div>
-      </div>
-
-      <div class="carousel-controls">
-        <div class="carousel-status">
-          <p class="carousel-count" aria-live="polite"><span class="carousel-now">01</span> <span>/ 05</span></p>
-          <div class="carousel-dots"></div>
-        </div>
-        <div class="round-buttons">
-          <button type="button" class="round-button" data-step="-1" aria-label="Previous project">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
-          </button>
-          <button type="button" class="round-button" data-step="1" aria-label="Next project">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-          </button>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="colophon">
-    <span class="ink year" id="year"><span class="ink-rim" aria-hidden="true">2026</span><span class="ink-face">2026</span></span>
-    <nav class="colophon-legal" aria-label="Legal">
-      <a class="ink" href="imprint.html"><span class="ink-rim" aria-hidden="true">Imprint</span><span class="ink-face">Imprint</span></a>
-      <a class="ink" href="privacy.html"><span class="ink-rim" aria-hidden="true">Privacy policy</span><span class="ink-face">Privacy policy</span></a>
+    <span id="year">2026</span>
+    <nav aria-label="Legal">
+      <a href="imprint.html">Imprint</a>
+      <a href="privacy.html">Privacy policy</a>
     </nav>
-    <time class="ink now" id="now" datetime=""><span class="ink-rim" aria-hidden="true"></span><span class="ink-face">––</span></time>
+    <time id="now" datetime="">––</time>
   </footer>
 
   <script src="js/loader.js"></script>
-  <script type="module" src="js/drift.js"></script>
   <script src="js/menu.js"></script>
-  <script src="js/carousel.js"></script>
-  <script src="js/lens.js"></script>
-  <script src="js/widgets.js?v=7"></script>
+  <script src="js/home.js"></script>
+  <script src="js/projects.js"></script>
   <script src="js/cursor.js"></script>
 </body>
 </html>
