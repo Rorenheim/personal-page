@@ -140,7 +140,8 @@
     }
   }
 
-  groups.forEach((images) => images.forEach((img, i) => {
+  // On touch the pictures are already large, so a tap leaves them alone.
+  if (!window.matchMedia("(hover: none)").matches) groups.forEach((images) => images.forEach((img, i) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "post-zoom";

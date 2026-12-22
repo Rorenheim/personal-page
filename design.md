@@ -39,12 +39,12 @@ No background patterns, no fluted glass, no pills in the navigation.
 
 Styles are in `css/pages.css`. `js/index.js` marks the current entry in any side index.
 
-- **About.** Paul stays on the right while the text scrolls. The clip plays once and holds on its last frame. The first sentence is the headline.
+- **About.** One screen on desktop: type and gaps follow the window height, with Paul on the right. Phones scroll. The clip plays once and holds on its last frame. The first sentence is the headline.
 - **Projects.** One project at a time, each on a stage that fills the window; the page itself does not scroll through them. One order: project, what it is, its parts. The list on the left opens the chosen project in place with its description and link; the stage on the right shows only the work, with a single row of part names under it. Never repeat the project name or add a second menu. Over the screenshots a camcorder viewfinder follows the pointer and zooms in: corner brackets, red REC dot, Doto timecode, zoom scale. Pointing at a named detail under the screenshots sends it to that feature; on touch a tap does. The screenshots themselves never move or zoom. No hints and no captions: names only. Rory leads, with chapters of its launch film in place of details; the film is a YouTube embed that loads only when played, and the privacy page says so. Details live in `projects.html` as `data-shot` and `data-box`. `js/projects.js` runs it; without JavaScript the projects are a plain list.
 - **Blog.** Posts are paper sheets. `js/posts.js` builds the index from them, so a new post is written once. Without an `h2`, the first line becomes the title. A clicked picture grows out of its place in the post and returns to it (`js/gallery.js`).
 - **Guiding principles.** A dotted number stays while its sentence lights up with the scroll. Browsers without scroll-driven animation, and reduced motion, show plain text.
 - **Books.** One library card, a row per book.
-- **Phones.** Work, Projects and Blog keep their index as a strip along the bottom edge. Tap areas are at least 44px high. On a phone held sideways, headings follow the height of the screen.
+- **Phones.** Work, Projects and Blog keep their index as a strip along the bottom edge. Tap areas are at least 44px high. On a phone held sideways, headings follow the height of the screen. Tapping never zooms: there is no viewfinder or lightbox on touch, and screenshots are shown large, in a row to swipe or stacked.
 - **Imprint, Privacy.** Keep the typeface lists in step with the fonts that load.
 
 ## Checks

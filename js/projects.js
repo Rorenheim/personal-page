@@ -186,12 +186,6 @@
       point(event);
     });
     view.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") rest(); });
-    // Without hover a tap brings it out, and the next one puts it away.
-    view.addEventListener("click", (event) => {
-      if (event.pointerType === "mouse") return;
-      if (aim) rest();
-      else point(event);
-    });
     buttons.forEach((button, i) => {
       button.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { pinned = false; target(i); } });
       button.addEventListener("click", () => pick(i));

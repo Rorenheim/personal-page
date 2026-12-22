@@ -30,7 +30,8 @@ html.paper:root {
 
 * { box-sizing: border-box; }
 
-html { background: var(--field); scroll-behavior: smooth; }
+/* A double tap never zooms; pinching still does. */
+html { background: var(--field); scroll-behavior: smooth; touch-action: manipulation; }
 
 html.is-arriving { overflow: hidden; }
 

@@ -71,7 +71,7 @@
 .is-live .project-stage:has(.film) { height: auto; min-height: 0; }
 .is-live .view { border-radius: 22px; background: var(--tile); }
 
-.is-live .view { position: relative; flex: 1; min-height: 0; overflow: hidden; container-type: size; touch-action: pan-y; }
+.is-live .view { position: relative; flex: 1; min-height: 0; overflow: hidden; container-type: size; }
 .is-live .board { position: absolute; inset: 0; display: grid; place-items: center; transform-origin: 0 0; }
 .is-live .shots { width: min(100cqw - 72px, (100cqh - 64px) * var(--ar)); }
 .is-live .shots img { user-select: none; -webkit-user-drag: none; }
@@ -129,7 +129,7 @@
 .blog .index-year::before { content: ""; position: absolute; left: -16px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform 0.45s var(--pop); }
 .blog .index a[aria-current] .index-year::before { transform: none; }
 
-.feed-posts { display: grid; gap: 28px; }
+.feed-posts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .post { padding: 40px 48px 44px; scroll-margin-top: 32px; }
 .post-meta { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 24px; padding-bottom: 18px; background: repeating-linear-gradient(90deg, #141414 0 6px, transparent 6px 11px) bottom / 100% 1.5px no-repeat; font: 500 15px/1.3 "DM Mono", monospace; letter-spacing: -0.03em; }
 .post a { text-decoration: underline; text-decoration-color: rgba(20, 20, 20, 0.35); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
@@ -343,4 +343,54 @@
   .is-live .project-stage { height: calc(100vh - 76px); height: calc(100svh - 76px); min-height: 0; }
   .is-live .project-stage:has(.film) { height: auto; }
   .is-live .film { height: calc(100svh - 130px); aspect-ratio: auto; }
+}
+
+/* About is one screen: type and gaps follow the height of the window. */
+@media (min-width: 901px) and (min-height: 600px) {
+  body:has(.about) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+  .about { --u: clamp(6px, 1svh, 10.8px); flex: 1; align-content: center; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 56px; padding: 80px 0 0; }
+  .about .giant { font-size: min(11.4vw, calc(var(--u) * 13.5)); }
+  .about-text { padding: 0; }
+  .about-text p { max-width: 45em; margin-bottom: calc(var(--u) * 1.6); font-size: clamp(14px, calc(var(--u) * 1.8), 17.5px); line-height: 1.48; }
+  .about-text .about-role { margin: calc(var(--u) * 1.2) 0 calc(var(--u) * 3.4); font-size: clamp(16px, calc(var(--u) * 2.1), 20px); line-height: 1.3; }
+  .about-text .about-first { max-width: none; margin-bottom: calc(var(--u) * 1.8); font-size: min(2.2vw, 28px); white-space: nowrap; }
+  .about-contact { margin-top: calc(var(--u) * 2.2); }
+  .about-contact .btn { height: clamp(42px, calc(var(--u) * 5.6), 52px); }
+  .portrait { position: absolute; top: 0; right: 0; width: 47vw; margin: 0; }
+  body:has(.about) .colophon { padding: calc(var(--u) * 2) 0 calc(var(--u) * 2.6); }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) and (min-height: 600px) {
+  .about { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; padding-top: 72px; }
+  .about .giant { font-size: calc(var(--u) * 11); }
+  .portrait { width: 42vw; }
+}
+
+@media (min-width: 901px) and (min-height: 600px) and (max-height: 700px) {
+  .about { padding-top: 68px; }
+  .about .giant { font-size: calc(var(--u) * 11); }
+  .about-text p { line-height: 1.42; }
+}
+
+/* Touch has no viewfinder and no enlarging: pictures are simply shown large enough. */
+@media (hover: none) {
+  .details:not(:has([data-time])) { display: none; }
+  .post-gallery { gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .post-gallery::-webkit-scrollbar { display: none; }
+  .post-gallery .post-media { scroll-snap-align: start; overflow: hidden; border-radius: 10px; }
+  .post-gallery .post-media img { width: auto; height: auto; max-width: min(74vw, 560px); max-height: 60vh; max-height: 60svh; }
+}
+
+@media (hover: none) and (max-width: 1060px) {
+  .is-live .project-stage:has(.is-phones) { height: auto; min-height: 0; }
+  .is-live .view:has(.is-phones) { display: block; flex: none; container-type: normal; }
+  .is-live .board.is-phones { position: static; display: block; place-items: normal; }
+  .is-live .is-phones .shots { display: flex; gap: 12px; box-sizing: border-box; width: 100%; padding: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 14px; scrollbar-width: none; }
+  .is-live .is-phones .shots::-webkit-scrollbar { display: none; }
+  .is-live .is-phones figure { flex: none; width: min(70vw, 300px, 36svh); scroll-snap-align: start; }
+  .is-live .project-stage:has(.is-trio, .is-pair) { height: auto; min-height: 0; }
+  .is-live .view:has(.is-trio, .is-pair) { display: block; flex: none; container-type: normal; }
+  .is-live .board:is(.is-trio, .is-pair) { position: static; display: block; place-items: normal; }
+  .is-live :is(.is-trio, .is-pair) .shots { gap: 10px; width: auto; padding: 10px; }
+  .is-live .is-trio .shots { grid-template-columns: minmax(0, 1fr); }
 }
